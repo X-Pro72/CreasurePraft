@@ -25,7 +25,6 @@
     "MinecraftMixin",
     "MultiPlayerGameModeMixin",
     "OptionsMixin",
-    "PlayerSkinProviderMixin",
     "ScreenHandlerMixin"
   ],
   "injectors": {

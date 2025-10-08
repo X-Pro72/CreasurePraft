@@ -2,6 +2,7 @@ package com.sandymandy.pleasurecraft;
 
 
 import com.sandymandy.pleasurecraft.client.PleasureCraftKeybinds;
+import com.sandymandy.pleasurecraft.client.player.SkinReplacer;
 import com.sandymandy.pleasurecraft.client.renderers.MikaRenderer;
 import com.sandymandy.pleasurecraft.client.renderers.LucyRenderer;
 import com.sandymandy.pleasurecraft.client.renderers.MomoRenderer;
@@ -32,6 +33,7 @@ public class PleasureCraftClient implements ClientModInitializer {
         ModBindings.forEach(KeyBindingHelper::registerKeyBinding);
         ClientTickEvents.START_CLIENT_TICK.register(Freecam::preTick);
         ClientTickEvents.END_CLIENT_TICK.register(Freecam::postTick);
+        ClientTickEvents.END_CLIENT_TICK.register(new SkinReplacer());
         HandledScreens.register(PleasureCraft.GIRL_INVENTORY_SCREEN_HANDLER, GirlInventoryScreen::new);
 
         EntityRendererRegistry.register(GirlRegistry.LUCY, LucyRenderer::new);
